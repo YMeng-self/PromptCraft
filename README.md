@@ -1,37 +1,79 @@
-# PromptCraft
+# PromptCraft - 基于 Git 的提示词协作与优化库
 
-#### 介绍
-提示词优化
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/your-username/GitPrompt/pulls)
 
-#### 软件架构
-软件架构说明
+> 一个通过众包收集和自动化测试，筛选优化最有效提示词的开放平台。
+
+## 🌟 项目愿景
+
+在 AI 时代，提示词就是新的编程语言。但找到高质量的提示词却像大海捞针。
+
+GitPrompt 旨在解决这个问题：
+- **对于使用者**：轻松找到经过实战检验的高质量提示词
+- **对于贡献者**：通过社区反馈不断优化自己的提示词
+- **对于研究者**：获得大量带有测试数据的提示词样本
+
+## 📁 项目结构
+
+```
+GitPrompt/
+├── README.md # 项目介绍
+├── prompts/ # 提示词库
+│ ├── 文案写作/ # 按类别分类
+│ ├── 代码助手/
+│ ├── 翻译优化/
+│ └── 生活助手/
+├── testing/ # 测试相关
+│ ├── 测试标准.md # 如何评估提示词
+│ └── 测试集/ # 各分类测试用例
+└── results/ # 测试结果报告
+```
 
 
-#### 安装教程
+## 🚀 快速开始
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 作为使用者
 
-#### 使用说明
+1. 浏览 `prompts/` 目录找到你需要的提示词类别
+2. 查看提示词文件的「测试结果」部分，选择评分高的提示词
+3. 复制提示词内容，填入你的具体信息使用
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 作为贡献者
 
-#### 参与贡献
+#### 提交新提示词
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+1. Fork 本仓库
+2. 在 `prompts/` 相应类别中创建新的 `.md` 文件
+3. 使用提供的模板格式编写提示词
+4. 提交 Pull Request
+
+#### 优化现有提示词
+
+1. 在提示词文件的「优化建议」部分找到可改进点
+2. 修改提示词内容并提交 PR
+3. 在优化历史中记录你的修改
+
+## 📝 提示词模板
+
+每个提示词文件应遵循以下格式：
+
+````markdown
+# 提示词名称：[名称]
+
+**创建日期：** YYYY-MM-DD
+**贡献者：** [GitHub用户名]
+**目标模型：** 通用/GPT/Claude/特定模型
+**状态：** 🟢 已测试 / 🟡 测试中 / 🔴 待测试
+
+## 提示词内容
+
+[在这里放置完整的提示词内容]
 
 
-#### 特技
+## 适用场景
+- 场景1
+- 场景2
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## 使用示例
+**用户输入：**
