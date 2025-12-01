@@ -1,0 +1,63 @@
+name: Handle New Prompt
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  process-prompt:
+    if: contains(github.event.issue.labels.*.name, 'prompt-approved')
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Extract prompt data from issue
+      id: extract-data
+      run: |
+        ISSUE_BODY="${{ github.event.issue.body }}"
+        
+        # 从 Issue 正文中提取数据（简化示例）
+        NAME=$(echo "$ISSUE_BODY" | grep -oP '名称:\s*\K[^\n]*' | head -1)
+        CATEGORY=$(echo "$ISSUE_BODY" | grep -oP '分类:\s*\K[^\n]*' | head -1)
+        DESCRIPTION=$(echo "$ISSUE_BODY" | grep -oP '描述:\s*\K[^\n]*' | head -1)
+        
+        echo "name=$NAME" >> $GITHUB_OUTPUT
+        echo "category=$CATEGORY" >> $GITHUB_OUTPUT
+        echo "description=$DESCRIPTION" >> $GITHUB_OUTPUT
+        
+    - name: Create prompt file
+      run: |
+        mkdir -p prompts/${{ steps.extract-data.outputs.category }}
+        
+        FILENAME=$(echo "${{ steps.extract-data.outputs.name }}" | \
+          sed 's/[^a-zA-Z0-9\u4e00-\u9fa5]/-/g' | \
+          tr '[:upper:]' '[:lower:]').md
+        
+        cat > "prompts/${{ steps.extract-data.outputs.category }}/$FILENAME" << EOF
+        ---
+        name: "${{ steps.extract-data.outputs.name }}"
+        description: "${{ steps.extract-data.outputs.description }}"
+        category: "${{ steps.extract-data.outputs.category }}"
+        status: "approved"
+        created: "${{ github.event.issue.created_at }}"
+        author: "${{ github.event.issue.user.login }}"
+        issue_url: "${{ github.event.issue.html_url }}"
+        ---
+        
+        # 这里需要从 Issue 中提取提示词内容
+        # 实际实现需要更复杂的内容提取逻辑
+        EOF
+        
+    - name: Generate prompt pages
+      run: node scripts/generate-prompt-pages.js
+      
+    - name: Commit and push changes
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add .
+        git commit -m "Add new prompt: ${{ steps.extract-data.outputs.name }}"
+        git push

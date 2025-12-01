@@ -1,0 +1,64 @@
+name: 提示词提交
+description: 提交新的 AI 提示词
+title: "[新提示词] "
+labels: ["prompt-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢您提交新的提示词！请填写以下信息：
+        
+  - type: input
+    id: name
+    attributes:
+      label: "提示词名称"
+      description: "简洁明了的名称"
+      placeholder: "例如：代码优化助手"
+    validations:
+      required: true
+      
+  - type: dropdown
+    id: category
+    attributes:
+      label: "分类"
+      options:
+        - "代码助手"
+        - "文案写作"
+        - "翻译优化"
+        - "学术研究"
+        - "创意写作"
+        - "其他"
+    validations:
+      required: true
+      
+  - type: textarea
+    id: description
+    attributes:
+      label: "描述"
+      description: "简要描述提示词的用途和特点"
+      placeholder: "这个提示词用于..."
+    validations:
+      required: true
+      
+  - type: textarea
+    id: content
+    attributes:
+      label: "提示词内容"
+      description: "完整的提示词内容"
+      placeholder: "请输入提示词内容..."
+    validations:
+      required: true
+      
+  - type: input
+    id: target_llm
+    attributes:
+      label: "目标模型"
+      description: "针对哪个 AI 模型优化"
+      placeholder: "例如：GPT-4, Claude-2, 通用"
+      
+  - type: input
+    id: tags
+    attributes:
+      label: "标签"
+      description: "用逗号分隔的关键词"
+      placeholder: "编程, 代码优化, Python"
